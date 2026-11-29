@@ -1,32 +1,9 @@
-/* ===== математика: тетрадь в клетку, цифры-клавиши, линейка, калькулятор, школьная доска ===== */
-:root { --cream: #F6F8FC; --ink: #16233F; --ink-2: #4A5874; --tomato: #2F5BEA; --tomato-d: #1C3FB8; --blue: #16233F; --blue-d: #0C1529;
-  --sun: #FFE24D; --sun-d: #E0A800; --green: #14A06F; --green-d: #0B7A53; --pink: #FF6B6B; --violet: #7A5CFA;
-  --hand: 'Rubik', 'Onest', sans-serif; --script: 'Caveat', 'Onest', cursive; }
-body { background-color: #F6F8FC; background-image: linear-gradient(rgba(47, 91, 234, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 91, 234, .12) 1px, transparent 1px); background-size: 20px 20px; }
-h1 { letter-spacing: -0.03em; }
-h1 .l2 { color: var(--ink); margin-top: .08em; }
-h1 .l2 em { padding: 0 .06em; background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 93%, transparent 93%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.sec h2 { letter-spacing: -0.025em; }
-.toy span { min-width: 1.05em; padding: .14em .2em .17em; border-radius: .18em; font: 700 calc(var(--fs) * .72)/1 'Rubik', sans-serif; color: #fff; background: var(--c); text-align: center; text-shadow: none; box-shadow: inset 0 -.09em 0 var(--d), inset 0 .04em 0 rgba(255, 255, 255, .25); }
-.floor { left: 6px; right: 6px; border: 2px solid var(--ink); border-radius: 5px; background: linear-gradient(90deg, var(--ink) 1.5px, transparent 1.5px) 12px 0 / 10px 7px repeat-x, linear-gradient(90deg, var(--ink) 2px, transparent 2px) 12px 0 / 50px 12px repeat-x, #FFE24D; }
-.polaroid { border-radius: 3px; transform: rotate(-2deg); }
-.polaroid::before { content: ''; position: absolute; z-index: 3; top: -16px; left: 50%; width: 120px; height: 32px; margin-left: -60px; background: rgba(255, 226, 77, .8); transform: rotate(-3deg); }
-.polaroid .ph { background: #fff; background-image: linear-gradient(rgba(47, 91, 234, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 91, 234, .16) 1px, transparent 1px); background-size: 16px 16px; }
-.polaroid .ph .ini { font: 800 130px/1 'Rubik', sans-serif; color: var(--tomato); }
-.polaroid .mag { top: auto; bottom: 58px; left: auto; right: -20px; transform: rotate(8deg); padding: .12em .28em .17em; border-radius: .18em; font: 700 46px/1 'Rubik', sans-serif; color: #fff; background: var(--pink); text-shadow: none; box-shadow: inset 0 -.09em 0 #D94848, 0 8px 14px -6px rgba(22, 35, 63, .4); }
-.path::before { border-left-style: solid; opacity: .4; }
-.tile { border-radius: 14px; transform: none !important; box-shadow: inset 0 -6px 0 rgba(22, 35, 63, .14); }
-.stop:nth-child(1) .tile { background: #FFE24D; } .stop:nth-child(2) .tile { background: #A8E5CD; } .stop:nth-child(3) .tile { background: #C3D3FF; } .stop:nth-child(4) .tile { background: #FFC9C9; }
-.wb { background-color: #fff; background-image: linear-gradient(rgba(47, 91, 234, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(47, 91, 234, .1) 1px, transparent 1px); background-size: 20px 20px; }
-.tag { padding: 22px 22px 74px; border-radius: 22px; background: #26304A; color: #fff; transform: rotate(-3deg); box-shadow: 0 18px 36px -18px rgba(22, 35, 63, .6); }
-.tag b { padding: 10px 16px 8px; border-radius: 10px; background: #CFE6BE; color: var(--ink); text-align: right; font: 700 clamp(44px, 12vw, 76px)/1 'Rubik', sans-serif; font-variant-numeric: tabular-nums; box-shadow: inset 0 3px 0 rgba(0, 0, 0, .12); }
-.tag span { margin-top: 12px; color: #C6CEE0; font-weight: 500; }
-.tag::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 20px; height: 34px; border-radius: 8px; background: linear-gradient(90deg, #FF6B6B 0 23%, transparent 23% 25.6%, #3A4562 25.6% 48.7%, transparent 48.7% 51.3%, #3A4562 51.3% 74.4%, transparent 74.4% 77%, #3A4562 77%); }
-.fridge { border: 12px solid #B07A47; border-radius: 12px; background: #24423A; color: #F3F1E8; box-shadow: inset 0 0 60px rgba(0, 0, 0, .28), 0 18px 36px -18px rgba(22, 35, 63, .55); }
-.fridge::before { left: auto; right: 30px; top: auto; bottom: 6px; width: 60px; height: 9px; border: 0; border-radius: 3px; background: #F3F1E8; }
-.rev-card .big, .rev-card .big .stars { color: #fff; }
-.rev-card p { color: rgba(243, 241, 232, .9); font: 600 25px/1.2 var(--script); }
-.fridge .btn { background: transparent; color: #fff; border-color: #F3F1E8; box-shadow: none; }
-.hello { background-color: var(--ink); background-image: linear-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .06) 1px, transparent 1px); background-size: 20px 20px; }
-.hl button { margin: 0 3px; padding: .1em .24em .15em; border-radius: .18em; font: 700 clamp(38px, 10.6vw, 62px)/1 'Rubik', sans-serif; color: #fff; background: var(--c); text-shadow: none; box-shadow: inset 0 -.09em 0 var(--d); }
-@media (max-width: 520px) { .tag { padding: 18px 18px 66px; } .tag b { font-size: clamp(34px, 11vw, 56px); } }
+/* Математика: тетрадь в клетку, синяя ручка, красная ручка учителя */
+:root { --bg: #F7F8FA; --paper: #FFFFFF; --ink: #18202F; --muted: #566175; --line: #D8DEE8; --accent: #24479B; --accent-ink: #FFFFFF; --soft: #EAF0FA; --red: #D0342C; --ok: #2E7D4F;
+  --head: 'Rubik', 'Onest', sans-serif; --hand: 'Caveat', cursive; }
+body { background-image: linear-gradient(#E4E9F2 1px, transparent 1px), linear-gradient(90deg, #E4E9F2 1px, transparent 1px); background-size: 24px 24px; }
+h1, .sec h2, .panel-h h2 { font-weight: 600; }
+.panel::before { content: ""; position: absolute; top: 0; bottom: 0; left: 12px; width: 1.5px; background: rgba(208, 52, 44, .35); }
+.panel { padding-left: 26px; }
+@media (min-width: 560px) { .panel { padding-left: 38px; } .panel::before { left: 20px; } }
+.st-f { font-family: var(--head); }
