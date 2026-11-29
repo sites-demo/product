@@ -603,7 +603,7 @@ document.querySelector('.notes-more button').addEventListener('click', function 
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]'); if (!a || !window.ym) return;
   var h = a.getAttribute('href'), g = /t\.me\//.test(h) ? 'click_telegram' : /wa\.me\//.test(h) ? 'click_whatsapp' : /vk\.com\//.test(h) ? 'click_vk' : /^tel:/.test(h) ? 'click_phone' : '';
-  if (g) { ym(114763205, 'reachGoal', g); ym(114763205, 'reachGoal', 'click_contact'); }
+  if (g) { ym(114763205, 'reachGoal', g); ym(114763205, 'reachGoal', 'click_contact'); ym(114763205, 'reachGoal', 'lead'); }
 });
 </script>
 </body>
