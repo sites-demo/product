@@ -1,0 +1,6 @@
+/* рукописные подписи */
+.tip { font: 600 21px/1.02 var(--script); }
+.hint { font: 600 28px/1.02 var(--script); }
+.polaroid figcaption { font: 700 30px/1 var(--script); }
+.wb-tip { font: 600 20px/1.15 var(--script); }
+.price-txt .seats { font: 700 27px/1.1 var(--script); }
