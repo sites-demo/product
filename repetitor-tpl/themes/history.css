@@ -1,37 +1,13 @@
-/* ===== история: пергамент, римские цифры на табличках, свиток, сургучная печать, лента времени ===== */
-:root { --cream: #F3EAD6; --paper: #FBF6EA; --ink: #33241A; --ink-2: #66564A; --tomato: #8C2F39; --tomato-d: #6E222B; --blue: #7A2530; --blue-d: #5C1A23;
-  --sun: #C9A227; --sun-d: #A9851A; --green: #5B7553; --green-d: #445A3E; --pink: #C46A6A; --violet: #3E5C76;
-  --hand: 'Cormorant', 'Literata', Georgia, serif; --script: 'Caveat', 'Onest', cursive;
-  --seal: radial-gradient(circle at 35% 30%, #A63A46, #7A2530 70%); }
-html { font-synthesis: none; }
-body { background-color: #F3EAD6; background-image: radial-gradient(ellipse 60% 40% at 15% 8%, rgba(201, 162, 39, .14), transparent 70%), radial-gradient(ellipse 50% 30% at 85% 40%, rgba(140, 47, 57, .07), transparent 70%), radial-gradient(ellipse 60% 30% at 25% 80%, rgba(102, 86, 74, .09), transparent 70%); background-size: 100% 100%; }
-h1 { font-weight: 700; letter-spacing: -0.01em; line-height: .95; font-size: clamp(38px, calc((100vw - 40px) / 5.6), 120px); }
-h1 .l2 { margin-top: .06em; font-size: .64em; line-height: 1; color: var(--tomato); }
-.sec h2 { font-weight: 700; letter-spacing: -0.005em; font-size: clamp(38px, min(11.5vw, calc((100vw - 40px) / 6.4)), 84px); }
-.brand b { font-size: clamp(22px, 6.6vw, 26px); }
-.stop h3 { font-size: 30px; } .ways b { font-size: 27px; } .qw b { font-size: 23px; } .ways li::before { font-size: 36px; }
-.wb-q, .wb-a { font-size: clamp(25px, 7.2vw, 32px); }
-.bubble { font-size: 24px; } .rev-card .big { font-size: clamp(52px, 14vw, 84px); }
-.toy span { min-width: 1.1em; padding: .1em .22em .08em; border: 2px solid var(--ink); border-radius: .08em; font: 700 calc(var(--fs) * .74)/1 'Cormorant', serif; color: var(--c); background: #EFE2C4; text-align: center; text-shadow: none; box-shadow: inset 0 0 0 .06em #EFE2C4, inset 0 0 0 .085em rgba(51, 36, 26, .45), 0 .05em 0 var(--ink); }
-.floor { left: 28px; right: 28px; bottom: 9px; height: 17px; border: 2px solid var(--ink); border-radius: 3px; background: linear-gradient(#F1E3BF, #DCC48F); }
-.floor::before, .floor::after { content: ''; position: absolute; top: -8px; bottom: -8px; width: 22px; border: 2px solid var(--ink); border-radius: 11px; background: linear-gradient(90deg, #B8975A, #EBD9AE 45%, #B8975A); }
-.floor::before { left: -22px; } .floor::after { right: -22px; }
-.polaroid { padding: 16px 16px 18px; border-radius: 2px; background: var(--paper); transform: rotate(-2deg); }
-.polaroid .ph { background: repeating-linear-gradient(135deg, #EADBB8 0 12px, #E3D1A9 12px 24px); }
-.polaroid .ph img { filter: sepia(.2); }
-.polaroid .ph .ini { font: 700 160px/1 'Cormorant', serif; color: var(--tomato); }
-.polaroid .mag { top: auto; bottom: 46px; left: auto; right: -20px; width: 1.5em; height: 1.5em; display: grid; place-items: center; transform: rotate(-8deg); border-radius: 50%; font: 700 46px/1 'Cormorant', serif; color: #F3EAD6; background: var(--seal); text-shadow: 0 -1px 0 rgba(0, 0, 0, .35); box-shadow: 0 0 0 5px rgba(140, 47, 57, .45), 0 8px 14px -6px rgba(51, 36, 26, .5); }
-.path::before { border-left: 3px solid var(--ink); opacity: .5; }
-.tile { border-radius: 50%; transform: none !important; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px rgba(51, 36, 26, .5), 0 14px 24px -14px rgba(51, 36, 26, .6); }
-.stop:nth-child(1) .tile { background: #E8D08A; } .stop:nth-child(2) .tile { background: #CAD5B9; } .stop:nth-child(3) .tile { background: #C9D3DE; } .stop:nth-child(4) .tile { background: #E8C1B8; }
-.wb { background: var(--paper); }
-.tag { border-radius: 3px; background: var(--paper); text-align: center; transform: rotate(-2deg); box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7.5px rgba(51, 36, 26, .6), 0 18px 36px -18px rgba(51, 36, 26, .5); }
-.tag b { font: 700 clamp(56px, 15vw, 96px)/1 'Cormorant', serif; color: var(--tomato); }
-.tag span { font-weight: 600; color: var(--ink-2); }
-.fridge { border-radius: 3px; background: var(--paper); box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9.5px rgba(51, 36, 26, .45), 0 18px 36px -20px rgba(51, 36, 26, .5); }
-.fridge::before { right: 24px; top: -20px; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 4px rgba(140, 47, 57, .45); }
-.rev-card .big { color: var(--tomato); }
-.hello { background: var(--blue); }
-.hl button { margin: 0 2px; padding: .08em .16em .06em; border: 2px solid var(--ink); border-radius: .08em; font: 700 clamp(34px, 9.4vw, 58px)/1 'Cormorant', serif; color: var(--c); background: #EFE2C4; text-shadow: none; box-shadow: inset 0 0 0 .06em #EFE2C4, inset 0 0 0 .085em rgba(51, 36, 26, .45); }
-.hl.long button { font-size: clamp(30px, 8.4vw, 56px); }
-@media (min-width: 900px) { .path::before { border-left: 0; border-top: 3px solid var(--ink); } }
+/* История: архивная карточка, строгая антиква */
+:root { --bg: #EFE7D6; --paper: #FBF7EE; --ink: #2B2118; --muted: #65584A; --line: #D6C7A8; --accent: #6E1D1D; --accent-ink: #FFFFFF; --soft: #F1E6D3; --red: #8E1F1F; --ok: #4D6B35;
+  --head: 'Cormorant', Georgia, serif; --hand: 'Caveat', cursive; }
+h1 { font-size: clamp(34px, 9vw, 60px); line-height: 1.02; letter-spacing: 0; }
+.sec h2 { font-size: clamp(30px, 7.4vw, 44px); }
+.panel-h h2 { font-size: 27px; }
+.brand b { font-size: 22px; }
+.panel { border-color: #CDBB97; box-shadow: 0 1px 0 #CDBB97, 0 18px 36px -24px rgba(60, 40, 20, .45); }
+.panel-h { border-bottom: 3px double var(--line); }
+.ev { border-top: 3px double var(--accent); font-family: var(--body); }
+.yr, .ev-n { font-size: 30px; }
+.mark { font-family: var(--head); font-size: 40px; transform: none; }
+.yr, .ev-n, .mark, h1, .rev .big { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }

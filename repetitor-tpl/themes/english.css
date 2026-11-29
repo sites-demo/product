@@ -1,31 +1,9 @@
-/* ===== английский: почтовая открытка, буквы-марки, авиаконверт, посадочный талон ===== */
-:root { --cream: #F7F2E7; --paper: #FFFDF8; --ink: #14213D; --ink-2: #4E5770; --tomato: #C8102E; --tomato-d: #9A0C23; --blue: #14213D; --blue-d: #0B1426;
-  --sun: #F2B33D; --sun-d: #D08F12; --green: #2A9D8F; --green-d: #1E7469; --pink: #F28482; --violet: #5E60CE;
-  --hand: 'Spectral', Georgia, serif; --script: 'Caveat', 'Onest', cursive; --air: repeating-linear-gradient(-45deg, #C8102E 0 14px, #FFFDF8 14px 22px, #14213D 22px 36px, #FFFDF8 36px 44px); }
-html { font-synthesis: none; }
-body { background-color: #F7F2E7; background-image: radial-gradient(rgba(20, 33, 61, .1) 1px, transparent 1.6px); background-size: 18px 18px; }
-body::before { content: ''; display: block; height: 10px; background: var(--air); }
-h1, .sec h2, .brand b, .stop h3, .ways b, .qw b, .wb-q, .wb-a, .tag b, .rev-card .big, .bubble, .score { font-weight: 500; }
-h1 { letter-spacing: -0.025em; line-height: 1; }
-h1 .l2 em { font-style: italic; font-weight: 400; color: var(--tomato); }
-.sec h2 { letter-spacing: -0.02em; }
-.toy span { min-width: 1.2em; padding: .2em .26em .24em; border: 5px dotted #F7F2E7; font: 500 calc(var(--fs) * .62)/1 'Spectral', serif; color: #fff; text-align: center; text-shadow: none; background: linear-gradient(var(--c), var(--c)) padding-box, linear-gradient(#FFFDF8, #FFFDF8) border-box; box-shadow: inset 0 0 0 .08em #FFFDF8; filter: drop-shadow(0 4px 3px rgba(20, 33, 61, .2)); }
-.floor { border: 2px solid var(--ink); border-radius: 3px; background: var(--air); }
-.polaroid { background: var(--paper); transform: rotate(2deg); }
-.polaroid .ph { background: repeating-linear-gradient(135deg, #E8EEF7 0 12px, #DFE7F3 12px 24px); }
-.polaroid .ph .ini { font: 500 140px/1 'Spectral', serif; color: var(--ink); }
-.polaroid .mag { top: -30px; left: auto; right: -18px; transform: rotate(8deg); padding: .2em .3em .24em; border: 5px dotted #F7F2E7; font: 500 46px/1 'Spectral', serif; color: #fff; text-shadow: none; background: linear-gradient(var(--tomato), var(--tomato)) padding-box, linear-gradient(#FFFDF8, #FFFDF8) border-box; box-shadow: inset 0 0 0 .1em #FFFDF8; filter: drop-shadow(0 6px 6px rgba(20, 33, 61, .25)); }
-.path::before { border-left: 3px dashed var(--tomato); opacity: .55; }
-.tile { border-radius: 50%; transform: none !important; }
-.stop:nth-child(1) .tile { background: #F6CF83; } .stop:nth-child(2) .tile { background: #A9DDD6; } .stop:nth-child(3) .tile { background: #C5CCEA; } .stop:nth-child(4) .tile { background: #F7BDBC; }
-.tag { padding: 26px 34px 24px; border-top: 12px solid var(--ink); border-radius: 14px; background: var(--paper); transform: rotate(-2deg); box-shadow: 0 18px 36px -18px rgba(20, 33, 61, .45); }
-.tag::before, .tag::after { content: ''; display: block; position: absolute; top: 50%; width: 26px; height: 26px; margin-top: -13px; border: 0; border-radius: 50%; background: var(--cream); }
-.tag::before { left: -13px; } .tag::after { right: -13px; }
-.tag b { font: 500 clamp(48px, 13vw, 82px)/1 'Spectral', serif; color: var(--tomato); }
-.tag span { margin-top: 8px; padding-top: 8px; border-top: 2px dashed rgba(20, 33, 61, .3); }
-.fridge { border: 12px solid transparent; border-image: var(--air) 12; border-radius: 0; background: var(--paper); }
-.fridge::before { display: none; }
-.rev-card .big { color: var(--ink); }
-.hello { background: var(--ink); }
-.hl button { margin: 0 3px; padding: .14em .2em .18em; border: 5px dotted var(--ink); font: 500 clamp(34px, 9.4vw, 54px)/1 'Spectral', serif; color: #fff; text-shadow: none; background: linear-gradient(var(--c), var(--c)) padding-box, linear-gradient(#FFFDF8, #FFFDF8) border-box; box-shadow: inset 0 0 0 .08em #FFFDF8; }
-@media (min-width: 900px) { .path::before { border-left: 0; border-top: 3px dashed var(--tomato); } }
+/* Английский: открытка авиапочтой, марочная бумага */
+:root { --bg: #F4EFE4; --paper: #FFFCF5; --ink: #1B2433; --muted: #575D6C; --line: #E0D6C2; --accent: #1F3A5F; --accent-ink: #FFFFFF; --soft: #E9EEF4; --red: #B3262E; --ok: #2E7D4F;
+  --head: 'Spectral', Georgia, serif; --hand: 'Caveat', cursive; }
+h1, .sec h2, .panel-h h2, .brand b { font-weight: 500; }
+h1 { letter-spacing: -.015em; }
+.panel { overflow: hidden; padding-top: 28px; }
+.panel::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: repeating-linear-gradient(-45deg, #B3262E 0 10px, #FFFCF5 10px 15px, #1F3A5F 15px 25px, #FFFCF5 25px 30px); }
+.mark { font-family: var(--head); font-weight: 500; font-size: 40px; color: var(--accent); transform: none; border: 2px solid var(--accent); border-radius: 6px; padding: 6px 10px; }
+.q { font-family: var(--head); font-size: 21px; }

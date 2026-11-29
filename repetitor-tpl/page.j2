@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{ th.bg }}">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23{{ s.fav }}%22/%3E%3Ctext x=%2250%22 y=%2271%22 font-size=%2262%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3E{{ s.letter }}%3C/text%3E%3C/svg%3E">
+{% for p in preload %}<link rel="preload" href="../repetitor-tpl/f/{{ p }}.woff2" as="font" type="font/woff2" crossorigin>
+{% endfor %}<style>
+{{ fonts }}
+{{ css }}
+</style>
+</head>
+<body class="th-{{ mode }}">
+<header class="wrap top">
+  <a class="brand" href="#"><b>{{ t.name }}</b><small>{{ s.role[0]|upper }}{{ s.role[1:] }}{% if t.city %}, {{ t.city }}{% endif %}</small></a>
+  <a class="btn sm ghost" href="#contact">Записаться</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <h1>{{ s.h1|safe }}</h1>
+      <p class="lead">{{ s.lead|safe }}</p>
+      <ul class="facts">
+        {% if t.reviews %}<li><b>{{ t.rating_s }}</b> {{ t.src_where|safe }}, {{ t.reviews_s|safe }}</li>{% endif %}
+        {% if t.price %}<li>Занятие <b>{{ t.price|safe }}&nbsp;₽</b>, {{ t.price_unit }}</li>{% endif %}
+        <li>{{ t.city_line|safe }}</li>
+      </ul>
+      <a class="skip" href="#contact">Записаться без проверки</a>
+    </div>
+    <div class="panel tool" id="tool">
+      <div class="panel-h"><h2>{{ s.tool_h|safe }}</h2><p>{{ s.tool_sub|safe }}</p></div>
+      <div class="tool-in" data-tool="{{ s.tool }}"><p class="small">Задание откроется, когда страница загрузится.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec extra">
+  <div class="wrap extra-in">
+    <div class="sec-h">
+      <h2>{{ s.extra_h|safe }}</h2>
+      <p class="sub">{{ s.extra_sub|safe }}</p>
+    </div>
+    <div class="panel"><div class="tool-in" data-tool="{{ s.extra }}"></div></div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap about-in">
+    <figure class="ph">{% if t.photo %}<img src="{{ t.photo }}" alt="{{ t.name }}" width="600" height="750" loading="lazy">{% elif t.sample %}<span class="ph-note">Здесь будет ваше фото</span>{% else %}<span class="ini" aria-hidden="true">{{ t.initials }}</span>{% endif %}</figure>
+    <div class="about-txt">
+      <h2>Обо мне</h2>
+      {% for p in t.about %}<p>{{ p|safe }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec terms" id="price">
+  <div class="wrap">
+    <h2>Как мы будем заниматься</h2>
+    <dl class="terms-l">
+      <div><dt>Занятие</dt><dd>{% if t.price %}{{ t.price|safe }}&nbsp;₽, {{ t.price_unit }}{% else %}60&nbsp;минут, цену называю после пробного{% endif %}</dd></div>
+      <div><dt>Где</dt><dd>{{ t.where|safe }}</dd></div>
+      <div><dt>Пробное</dt><dd>Знакомимся, смотрю уровень и&nbsp;предлагаю план</dd></div>
+      <div><dt>Оплата</dt><dd>После каждого занятия, без&nbsp;абонементов</dd></div>
+      <div><dt>Перенос</dt><dd>Без доплаты, если предупредить за&nbsp;сутки</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% if t.reviews or t.sample %}
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    {% if t.sample and not t.reviews %}<div class="rev empty"><p>Здесь будут отзывы из&nbsp;карт: оценка, сколько всего отзывов и&nbsp;лучшие из&nbsp;них с&nbsp;именами учеников и&nbsp;родителей.</p></div>
+    {% else %}<div class="rev"><p class="big">{{ t.rating_s }}</p><p>{{ t.reviews_s|safe|capitalize }} {{ t.src_where|safe }}. Здесь будут лучшие из&nbsp;них, с&nbsp;именами учеников и&nbsp;родителей.</p>
+      {% if t.map %}<a class="btn ghost" href="{{ t.map }}" target="_blank" rel="noopener">Читать отзывы {{ t.src_where|safe }}</a>{% endif %}</div>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<section class="sec contact" id="contact">
+  <div class="wrap"><div class="contact-in">
+    <div>
+      <h2>Записаться на&nbsp;пробное занятие</h2>
+      <p>Напишите, в&nbsp;каком вы классе и&nbsp;что сейчас беспокоит. Отвечу в&nbsp;тот же день.</p>
+    </div>
+    <div class="msgs">{% if t.sample %}<a class="btn tg" href="#contact" data-send="tg">Telegram</a><a class="btn wa" href="#contact" data-send="wa">WhatsApp</a>{% endif %}{% if t.tg %}<a class="btn tg" href="https://{{ t.tg }}" target="_blank" rel="noopener" data-send="tg">Telegram</a>{% endif %}{% if t.wa %}<a class="btn wa" href="https://{{ t.wa }}" target="_blank" rel="noopener" data-send="wa">WhatsApp</a>{% endif %}{% if t.vk %}<a class="btn vk" href="https://{{ t.vk }}" target="_blank" rel="noopener">ВКонтакте</a>{% endif %}</div>
+  </div></div>
+</section>
+</main>
+<footer class="foot wrap">{{ t.name }}, {{ s.foot }}</footer>
+<script>window.SITE = {{ site_json|safe }};</script>
+<script src="../repetitor-tpl/js/core.js"></script>
+<script src="../repetitor-tpl/js/{{ mode }}.js"></script>
+</body>
+</html>

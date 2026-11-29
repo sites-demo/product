@@ -1,32 +1,9 @@
-/* ===== физика: миллиметровка, буквы-приборы, стальная балка, схема как электрическая цепь, чертёж ===== */
-:root { --cream: #FFFCF5; --ink: #102A43; --ink-2: #4A5D73; --tomato: #E8590C; --tomato-d: #B8460A; --blue: #1D4E89; --blue-d: #133763;
-  --sun: #FFD23F; --sun-d: #E0A800; --green: #12A4A4; --green-d: #0B7D7D; --pink: #FF6B6B; --violet: #5F6CAF;
-  --hand: 'Oswald', 'Onest', sans-serif; --script: 'Caveat', 'Onest', cursive; }
-body { background-color: #FFFCF5; background-image: linear-gradient(rgba(232, 89, 12, .2) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 89, 12, .2) 1px, transparent 1px), linear-gradient(rgba(232, 89, 12, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 89, 12, .08) 1px, transparent 1px); background-size: 50px 50px, 50px 50px, 10px 10px, 10px 10px; }
-h1 { font-weight: 700; letter-spacing: -0.01em; line-height: 1; font-size: clamp(34px, calc((100vw - 40px) / 6.2), 112px); }
-h1 .l2 { color: var(--tomato); }
-.sec h2 { font-weight: 700; letter-spacing: 0; font-size: clamp(34px, min(10.5vw, calc((100vw - 40px) / 7.2)), 76px); }
-.brand b, .stop h3, .ways b, .qw b, .tag b { font-weight: 600; }
-.brand b { font-size: clamp(20px, 6vw, 24px); }
-.stop h3 { font-size: 26px; } .ways b { font-size: 23px; }
-.toy span { width: 1.36em; height: 1.36em; display: grid; place-items: center; padding: 0; border: .1em solid var(--c); border-radius: 50%; font: 600 calc(var(--fs) * .6)/1 'Oswald', sans-serif; color: var(--ink); background: #fff; text-shadow: none; box-shadow: 0 .05em 0 var(--d), 0 6px 10px -6px rgba(16, 42, 67, .5); }
-.floor { border: 2px solid var(--ink); border-radius: 4px; background: radial-gradient(circle, #6B7A8C 0 3px, transparent 3.5px) 18px 50% / 40px 100% repeat-x, linear-gradient(#DDE4EC, #AEB9C6); }
-.polaroid { border-radius: 4px; transform: rotate(-2deg); }
-.polaroid .ph { background-color: var(--blue); background-image: linear-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .13) 1px, transparent 1px); background-size: 20px 20px; }
-.polaroid .ph .ini { font: 700 150px/1 'Oswald', sans-serif; color: #fff; }
-.polaroid .mag { top: auto; bottom: 64px; left: -20px; transform: rotate(-6deg); padding: .2em .4em .24em; border-radius: 4px; font: 600 32px/1 'Oswald', sans-serif; color: var(--ink); background: var(--sun); white-space: nowrap; text-shadow: none; box-shadow: 0 8px 14px -6px rgba(16, 42, 67, .4); }
-.path::before { border-left: 4px solid var(--ink); opacity: .55; }
-.tile { border-radius: 50%; transform: none !important; box-shadow: 0 0 0 4px var(--ink), 0 12px 24px -12px rgba(16, 42, 67, .5); }
-.stop:nth-child(1) .tile { background: #FFE79A; } .stop:nth-child(2) .tile { background: #BDEDED; } .stop:nth-child(3) .tile { background: #FFD3BD; } .stop:nth-child(4) .tile { background: #D7DBF2; }
-.wb { border-top: 10px solid var(--tomato); }
-.tag { border-radius: 18px; background: var(--ink); color: #fff; transform: rotate(-2deg); box-shadow: 0 18px 36px -18px rgba(16, 42, 67, .6); }
-.tag b { font: 700 clamp(56px, 16vw, 100px)/1 'Oswald', sans-serif; color: var(--sun); }
-.tag span { color: #C9D4E0; }
-.tag::after { content: ''; position: absolute; right: 18px; top: 18px; width: 14px; height: 14px; border-radius: 50%; background: #3DDC97; box-shadow: 0 0 12px #3DDC97; }
-.fridge { border-top: 12px solid var(--tomato); border-radius: 8px; background: #fff; }
-.fridge::before { display: none; }
-.rev-card .big { font-weight: 700; color: var(--tomato); }
-.hello { background-color: var(--blue); background-image: linear-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .09) 1px, transparent 1px); background-size: 25px 25px; }
-.hl button { width: 1.36em; height: 1.36em; margin: 0 3px; display: grid; place-items: center; padding: 0; border: .1em solid var(--c); border-radius: 50%; font: 600 clamp(30px, 8.6vw, 48px)/1 'Oswald', sans-serif; color: var(--ink); background: #fff; text-shadow: none; }
-@media (min-width: 900px) { .path::before { border-left: 0; border-top: 4px solid var(--ink); } }
-@media (max-width: 520px) { .tag b { font-size: clamp(46px, 14vw, 70px); } }
+/* Физика: миллиметровка, оранжевый инженерный карандаш */
+:root { --bg: #FBF8F2; --paper: #FFFFFF; --ink: #13213A; --muted: #56647C; --line: #E6DCCD; --accent: #B83C0B; --accent-ink: #FFFFFF; --soft: #FBEDE3; --red: #C2410C; --ok: #2E7D4F;
+  --head: 'Oswald', 'Onest', sans-serif; --hand: 'Caveat', cursive; }
+body { background-image: linear-gradient(rgba(194, 65, 12, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(194, 65, 12, .06) 1px, transparent 1px),
+  linear-gradient(rgba(194, 65, 12, .11) 1px, transparent 1px), linear-gradient(90deg, rgba(194, 65, 12, .11) 1px, transparent 1px);
+  background-size: 8px 8px, 8px 8px, 40px 40px, 40px 40px; }
+h1, .sec h2, .panel-h h2, .brand b { font-weight: 500; letter-spacing: 0; }
+h1 { font-size: clamp(31px, 8vw, 54px); line-height: 1.05; }
+.th-fx b { font-family: var(--head); font-weight: 500; font-size: 17px; }
