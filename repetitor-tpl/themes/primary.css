@@ -1,0 +1,26 @@
+/* ===== начальная школа: прописи с косой линейкой, деревянные кубики с буквами, парта, пробковая доска ===== */
+:root { --cream: #FFFDF6; --ink: #2B2D42; --ink-2: #5C5F77; --tomato: #E94F37; --tomato-d: #C23A24; --blue: #2F8A50; --blue-d: #22693C;
+  --sun: #F6AE2D; --sun-d: #D48E0F; --green: #44AF69; --green-d: #2F8A50; --pink: #F49CBB; --violet: #9B5DE5;
+  --hand: 'Nunito', 'Onest', sans-serif; --script: 'Shantell', 'Onest', sans-serif; --wood: #F3D9A4; }
+body { background-color: #FFFDF6; background-image: repeating-linear-gradient(115deg, transparent 0 34px, rgba(63, 136, 197, .09) 34px 35px), linear-gradient(transparent 0 26px, rgba(63, 136, 197, .2) 26px 27px, transparent 27px 37px, rgba(63, 136, 197, .2) 37px 38px, transparent 38px); background-size: auto, 100% 60px; }
+h1, .sec h2, .brand b, .stop h3, .ways b, .tag b { font-weight: 900; }
+h1 { letter-spacing: -0.03em; }
+.tip, .hint, .polaroid figcaption, .wb-tip, .price-txt .seats { font-family: 'Shantell', 'Onest', sans-serif; }
+.toy span { min-width: 1.16em; padding: .12em .14em .1em; border: 2px solid #B8894D; border-radius: .12em; font: 900 calc(var(--fs) * .64)/1 'Nunito', sans-serif; color: var(--c); background: var(--wood); text-align: center; text-shadow: none; box-shadow: inset 0 0 0 .07em var(--wood), inset 0 0 0 .11em var(--c), 0 .07em 0 #B8894D; }
+.floor { border: 2px solid var(--ink); border-radius: 6px; background: repeating-linear-gradient(90deg, rgba(120, 72, 30, .14) 0 2px, transparent 2px 90px), linear-gradient(#E2B378, #C98E4E); }
+.polaroid { border-radius: 18px; transform: rotate(-3deg); }
+.polaroid .ph { border-radius: 12px; background: repeating-linear-gradient(115deg, #FFF3D6 0 14px, #FFEBC2 14px 28px); }
+.polaroid .ph .ini { font: 900 130px/1 'Nunito', sans-serif; color: #3F88C5; }
+.polaroid .mag { top: -30px; left: auto; right: -16px; transform: rotate(10deg); padding: .12em .2em .1em; border: 2px solid #B8894D; border-radius: .12em; font: 900 48px/1 'Nunito', sans-serif; color: var(--tomato); background: var(--wood); text-shadow: none; box-shadow: inset 0 0 0 .07em var(--wood), inset 0 0 0 .11em var(--tomato), 0 .07em 0 #B8894D; }
+.pawn circle, .pawn path { fill: #3F88C5; }
+.stop:nth-child(1) .tile { background: #FFD27A; } .stop:nth-child(2) .tile { background: #A6DDB8; } .stop:nth-child(3) .tile { background: #A9CCEB; } .stop:nth-child(4) .tile { background: #F8BBD0; }
+.tag { padding: 40px 46px 36px; border-radius: 52% 46% 54% 44% / 48% 54% 46% 52%; background: var(--sun); text-align: center; transform: rotate(-4deg); box-shadow: 0 18px 36px -18px rgba(43, 45, 66, .45); }
+.fridge { border: 12px solid #A47148; border-radius: 12px; background: radial-gradient(circle, rgba(90, 56, 20, .22) 1.2px, transparent 1.8px) 0 0 / 9px 9px, #D4A373; }
+.fridge::before { display: none; }
+.rev-card { position: relative; padding: 30px 22px 24px; border-radius: 4px; background: #fff; transform: rotate(-1deg); box-shadow: 0 12px 22px -14px rgba(43, 45, 66, .6); }
+.rev-card::before { content: ''; position: absolute; top: -11px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--tomato); border: 2px solid var(--ink); }
+.hello { background: var(--blue); }
+.hl button { margin: 0 2px; padding: .1em .12em .08em; border: 2px solid #B8894D; border-radius: .12em; font: 900 clamp(34px, 9.4vw, 58px)/1 'Nunito', sans-serif; color: var(--c); background: var(--wood); text-shadow: none; box-shadow: inset 0 0 0 .07em var(--wood), inset 0 0 0 .11em var(--c); }
+.hl.long button { font-size: clamp(30px, 8.4vw, 54px); }
+@media (max-width: 520px) { .tag { padding: 34px 34px 30px; } }
+.rev-card.empty { padding: 30px 22px 24px; }
