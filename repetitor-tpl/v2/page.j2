@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{ c.color }}">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23{{ c.color[1:] }}%22/%3E%3Ctext x=%2250%22 y=%2270%22 font-size=%2260%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22white%22%3E{{ t.initial }}%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../repetitor-tpl/f/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ t.photo }}" as="image">
+<style>
+{{ fonts|safe }}
+:root { --brand: {{ c.color }}; --brand-2: {{ c.color_dark }}; }
+{{ css|safe }}
+</style>
+</head>
+<body>
+{% if t.sample %}<p class="demo">Образец сайта. Фото, имя, цифры и&nbsp;истории здесь для&nbsp;примера, на&nbsp;вашем сайте будут ваши.</p>{% endif %}
+<header class="wrap top">
+  <a class="brand" href="#"><b>{{ t.name }}</b><small>{{ c.role_cap }}</small></a>
+  <a class="btn sm line" href="#contact">Записаться</a>
+</header>
+
+<main>
+<section class="wrap hero-wrap">
+  <div class="hero">
+    <div class="hero-txt">
+      <ul class="trust">{% for x in c.trust %}<li>{{ x }}</li>{% endfor %}</ul>
+      <h1>{{ c.h1 }}</h1>
+      <p class="lead">{{ c.lead }}</p>
+      <div class="hero-act">
+        <a class="btn big yellow" href="#contact">Записаться на&nbsp;бесплатное пробное</a>
+        <a class="hero-link" href="#trial">Проверить уровень за&nbsp;3&nbsp;минуты</a>
+      </div>
+    </div>
+    <figure class="hero-ph">
+      <img src="{{ t.photo }}" alt="{{ t.name }}" width="700" height="640">
+      {% if t.sample %}<figcaption>Здесь будет ваше фото</figcaption>{% endif %}
+    </figure>
+  </div>
+</section>
+
+<section class="sec wrap" id="about">
+  <h2>Обо мне в&nbsp;цифрах</h2>
+  <div class="stats">{% for v, k in c.stats %}<div><b>{{ v }}</b><span>{{ k }}</span></div>{% endfor %}</div>
+  <div class="about">
+    <p>{{ c.about }}</p>
+    <div class="video" role="img" aria-label="Видео-знакомство"><span class="play" aria-hidden="true"></span><p><b>Видео на&nbsp;30 секунд</b>Как проходят мои занятия. Снимается на&nbsp;телефон.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="stories">
+  <h2>Истории учеников</h2>
+  {% if t.sample %}<p class="sub">На вашем сайте здесь будут истории из&nbsp;ваших отзывов.</p>{% endif %}
+  <div class="stories">
+    {% for s in c.stories %}<article class="story">
+      <span class="tag">{{ s.tag }}</span>
+      <p class="res"><b>{{ s.big }}</b> {{ s.unit }}</p>
+      <p class="was"><span>Было:</span> {{ s.was }}</p>
+      <p class="who">{{ s.who }}</p>
+    </article>{% endfor %}
+  </div>
+</section>
+
+<section class="sec wrap" id="fears">
+  <h2>Чего обычно боятся</h2>
+  <div class="fears">
+    {% for q, a in c.fears %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+  </div>
+</section>
+
+<section class="sec wrap" id="trial">
+  <h2>Как пройдёт пробное занятие</h2>
+  <p class="sub">{{ c.trial_note }}</p>
+  <ol class="steps">
+    {% for h, p in c.trial %}<li><b>{{ h }}</b><p>{{ p }}</p></li>{% endfor %}
+  </ol>
+  <div class="panel">
+    <div class="panel-h"><h3>Проверить уровень заранее</h3><p>Результат придёт мне, и&nbsp;пробное начнём с&nbsp;нужного места.</p></div>
+    <div class="tool-in" data-tool="en-test"><p class="small">Тест откроется, когда страница загрузится.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="price">
+  <h2>Пакеты занятий</h2>
+  <div class="packs">
+    {% for p in c.packs %}<article class="pack{% if p.top %} hot{% endif %}">
+      {% if p.top %}<span class="flag">Чаще всего выбирают</span>{% endif %}
+      <h3>{{ p.name }}</h3>
+      <p class="n">{{ p.n_s }}</p>
+      <p class="for">{{ p.for }}</p>
+      <p class="pr"><b>{{ p.price_s }}&nbsp;₽</b> за&nbsp;занятие</p>
+    </article>{% endfor %}
+  </div>
+  <p class="sub">{{ c.pay_note }}</p>
+</section>
+
+<section class="sec wrap" id="reviews">
+  <h2>Отзывы</h2>
+  <div class="revs">
+    <div class="circles">{% for i in range(3) %}<span class="circle c{{ i }}" aria-hidden="true"><span class="play"></span></span>{% endfor %}</div>
+    <p>{% if t.sample %}Здесь будут видео-кружки и&nbsp;скриншоты благодарностей от&nbsp;ваших учеников, а&nbsp;рядом ссылка на&nbsp;отзывы на&nbsp;картах.{% else %}{{ t.rev_line }}{% endif %}</p>
+    {% if t.map %}<a class="btn line" href="{{ t.map }}" target="_blank" rel="noopener">Все отзывы на&nbsp;картах</a>{% endif %}
+  </div>
+</section>
+
+<section class="sec wrap" id="contact">
+  <div class="contact">
+    <h2>Запишитесь на&nbsp;бесплатное пробное</h2>
+    <p>Напишите, сколько лет ученику и&nbsp;зачем нужен английский. Отвечу в&nbsp;тот же день.</p>
+    <div class="msgs">{% if t.sample %}<a class="btn tg" href="#contact" data-send="tg">Telegram</a><a class="btn wa" href="#contact" data-send="wa">WhatsApp</a>{% endif %}{% if t.tg %}<a class="btn tg" href="https://{{ t.tg }}" target="_blank" rel="noopener" data-send="tg">Telegram</a>{% endif %}{% if t.wa %}<a class="btn wa" href="https://{{ t.wa }}" target="_blank" rel="noopener" data-send="wa">WhatsApp</a>{% endif %}{% if t.vk %}<a class="btn vk" href="https://{{ t.vk }}" target="_blank" rel="noopener">ВКонтакте</a>{% endif %}</div>
+  </div>
+</section>
+</main>
+<footer class="foot wrap">{{ t.name }}, {{ c.foot }}</footer>
+<div class="stick"><a class="btn yellow" href="#contact">Записаться на&nbsp;пробное</a></div>
+<script>window.SITE = {{ site_json|safe }};</script>
+<script src="../repetitor-tpl/js/core.js"></script>
+<script src="../repetitor-tpl/js/{{ c.mode }}.js"></script>
+<script>
+(function () {
+  var s = document.querySelector('.stick'), c = document.getElementById('contact'), h = document.querySelector('.hero-act');
+  if (!('IntersectionObserver' in window) || !s) return;
+  var seen = { hero: true, contact: false };
+  function upd() { s.classList.toggle('on', !seen.hero && !seen.contact); }
+  new IntersectionObserver(function (e) { e.forEach(function (x) { seen[x.target === c ? 'contact' : 'hero'] = x.isIntersecting; }); upd(); }).observe(h);
+  new IntersectionObserver(function (e) { e.forEach(function (x) { seen.contact = x.isIntersecting; }); upd(); }).observe(c);
+})();
+</script>
+</body>
+</html>
