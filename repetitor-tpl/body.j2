@@ -1,4 +1,4 @@
-<body>
+<body class="th-{{ s.theme }}">
 <header class="wrap top">
   <a class="brand" href="#"><b>{{ t.name }}</b><small>{{ s.role }}</small></a>
   <a class="btn sm" href="#contact">Написать</a>
@@ -21,7 +21,7 @@
 
 <section class="sec about" id="about">
   <div class="wrap about-in">
-    <figure class="polaroid rv"><span class="mag" style="--c:#FF5A36;--d:#C93A1B" aria-hidden="true">{{ s.mag }}</span><div class="ph">{% if t.photo %}<img src="{{ t.photo }}" alt="{{ t.first }}" width="600" height="750" loading="lazy">{% else %}<span class="ini">{{ t.initial }}</span>{% endif %}</div><figcaption>Это я</figcaption></figure>
+    <figure class="polaroid rv">{% if s.mag %}<span class="mag" style="--c:#FF5A36;--d:#C93A1B" data-n="{{ s.mag_n or '' }}" aria-hidden="true">{{ s.mag }}</span>{% endif %}<div class="ph">{% if t.photo %}<img src="{{ t.photo }}" alt="{{ t.first }}" width="600" height="750" loading="lazy">{% else %}<span class="ini">{{ t.initial }}</span>{% endif %}</div><figcaption>Это я</figcaption></figure>
     <div class="about-txt">
       <h2>Обо мне</h2>
       <svg class="scrib" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 9 C 30 3, 60 13, 90 6 S 135 4, 147 8" fill="none" stroke="#FFC12E" stroke-width="6" stroke-linecap="round" /></svg>
@@ -62,7 +62,7 @@
     <h2>Как проходят занятия</h2>
     <div class="path">
       {% for st in s.steps %}<div class="stop">
-        {% if loop.first %}{{ svg.pawn|safe }}{% endif %}
+        {% if loop.first and s.pawn %}{{ svg.pawn|safe }}{% endif %}
         <div class="tile rv">{{ svg.tiles[loop.index0]|safe }}</div>
         <div><h3>{{ st[0]|safe }}</h3><p>{{ st[1]|safe }}</p></div>
       </div>
@@ -81,7 +81,7 @@
     <div class="price-txt">
       <h2>Стоимость</h2>
       <p class="sub">{% if t.price %}Оплата после каждого занятия, без абонементов и&nbsp;предоплаты за&nbsp;месяц.{% else %}Цену называю после пробного занятия: она зависит от&nbsp;класса и&nbsp;цели. Оплата после каждого урока.{% endif %}</p>
-{{ svg.desks|safe }}
+{% if s.desks %}{{ svg.desks|safe }}{% endif %}
       <p class="seats">Занимаюсь индивидуально, у&nbsp;каждого ученика своё постоянное время</p>
       <a class="btn main" href="#contact">Занять место</a>
       <p class="legal">Перенести урок можно, если предупредить за&nbsp;сутки.</p>
@@ -89,16 +89,18 @@
   </div>
 </section>
 
-{% if t.reviews %}
+{% if t.reviews or t.sample %}
 <section class="sec reviews" id="reviews">
   <div class="wrap">
     <h2>Отзывы</h2>
     <div class="fridge rv">
-      <div class="rev-card">
+      {% if t.sample and not t.reviews %}<div class="rev-card empty">
+        <p>Здесь будут отзывы из&nbsp;вашей карточки на&nbsp;картах: оценка, сколько всего отзывов и&nbsp;лучшие из&nbsp;них с&nbsp;именами учеников и&nbsp;родителей.</p>
+      </div>{% else %}<div class="rev-card">
         <p class="big">{{ t.rating_s }} <span class="stars" aria-hidden="true">★★★★★</span></p>
         <p>{{ t.reviews_s|capitalize }} {{ t.src_where }}. Здесь будут лучшие из&nbsp;них, с&nbsp;именами учеников и&nbsp;родителей.</p>
         {% if t.map %}<a class="btn" href="{{ t.map }}" target="_blank" rel="noopener">Читать отзывы {{ t.src_where }}</a>{% endif %}
-      </div>
+      </div>{% endif %}
     </div>
   </div>
 </section>
@@ -112,7 +114,7 @@
         <p>{{ s.contact|safe }}</p>
         <p class="where">{{ t.where|safe }}</p>
       </div>
-      <div class="msgs">{% if t.tg %}<a class="btn tg" href="https://{{ t.tg }}" target="_blank" rel="noopener">Telegram</a>{% endif %}{% if t.wa %}<a class="btn wa" href="https://{{ t.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% if t.vk %}<a class="btn vk" href="https://{{ t.vk }}" target="_blank" rel="noopener">ВКонтакте</a>{% endif %}</div>
+      <div class="msgs">{% if t.sample %}<a class="btn tg demo" href="#contact">Telegram</a><a class="btn wa demo" href="#contact">WhatsApp</a>{% endif %}{% if t.tg %}<a class="btn tg" href="https://{{ t.tg }}" target="_blank" rel="noopener">Telegram</a>{% endif %}{% if t.wa %}<a class="btn wa" href="https://{{ t.wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% if t.vk %}<a class="btn vk" href="https://{{ t.vk }}" target="_blank" rel="noopener">ВКонтакте</a>{% endif %}</div>
       <div class="hl{{ ' long' if s.hello|length > 5 else '' }}" aria-label="{{ s.hello }}">{% for ch in s.hello %}<button type="button" style="--c:{{ colors[loop.index0 % 6][0] }};--d:{{ colors[loop.index0 % 6][1] }}">{{ ch }}</button>{% endfor %}</div>
     </div>
   </div>

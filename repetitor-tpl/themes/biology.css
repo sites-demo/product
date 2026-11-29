@@ -1,0 +1,31 @@
+/* ===== биология: клетки под микроскопом, буквы ДНК-листочки, земля с травой, гербарий ===== */
+:root { --cream: #F6F4EA; --paper: #FFFEF8; --ink: #1F2A24; --ink-2: #55605A; --tomato: #3A7D44; --tomato-d: #2A5E32; --blue: #2F5D3A; --blue-d: #1F4228;
+  --sun: #E9B44C; --sun-d: #C98F1F; --green: #3A7D44; --green-d: #2A5E32; --pink: #E4572E; --violet: #7B5EA7;
+  --hand: 'Literata', Georgia, serif; --script: 'Caveat', 'Onest', cursive;
+  --cells: radial-gradient(circle, rgba(58, 125, 68, .13) 2px, transparent 2.6px), radial-gradient(circle, transparent 10px, rgba(58, 125, 68, .13) 10.5px, rgba(58, 125, 68, .13) 11.6px, transparent 12.1px); }
+body { background-color: #F6F4EA; background-image: var(--cells), var(--cells); background-size: 38px 38px; background-position: 0 0, 0 0, 19px 19px, 19px 19px; }
+h1 { letter-spacing: -0.025em; line-height: 1; }
+h1 .l2 { color: var(--tomato); }
+.sec h2 { letter-spacing: -0.02em; }
+.toy span { min-width: 1.2em; padding: .16em .24em .2em; border-radius: .62em .1em .62em .1em; font: 700 calc(var(--fs) * .58)/1 'Literata', serif; color: #fff; background: var(--c); text-align: center; text-shadow: none; box-shadow: inset 0 -.07em 0 var(--d); }
+.floor { border: 2px solid var(--ink); border-radius: 6px; background: radial-gradient(circle, rgba(255, 255, 255, .25) 1.5px, transparent 2px) 0 0 / 16px 10px, linear-gradient(#7BB661 0 6px, #8A5A36 6px); }
+.floor::before { content: ''; position: absolute; left: 6px; right: 6px; top: -9px; height: 8px; background: linear-gradient(135deg, transparent 50%, #7BB661 50%) 0 0 / 10px 8px repeat-x, linear-gradient(225deg, transparent 50%, #7BB661 50%) 0 0 / 10px 8px repeat-x; }
+.polaroid { border-radius: 2px; background: var(--paper); transform: rotate(-1.5deg); }
+.polaroid::before, .polaroid::after { content: ''; position: absolute; z-index: 3; top: -6px; width: 74px; height: 24px; background: rgba(233, 180, 76, .55); }
+.polaroid::before { left: -18px; transform: rotate(-32deg); } .polaroid::after { right: -18px; transform: rotate(32deg); }
+.polaroid .ph { background: repeating-linear-gradient(135deg, #E7F0DA 0 12px, #DEEACD 12px 24px); }
+.polaroid .ph .ini { font: 800 140px/1 'Literata', serif; color: var(--tomato); }
+.path::before { border-left: 4px solid var(--tomato); opacity: .35; }
+.tile { border-radius: 50% 8px 50% 8px; transform: none !important; }
+.stop:nth-child(1) .tile { background: #D3E8C5; } .stop:nth-child(2) .tile { background: #F6E0AE; } .stop:nth-child(3) .tile { background: #F7CDBF; } .stop:nth-child(4) .tile { background: #DCD3EC; }
+.tag::before { display: block; background: var(--cream); border-color: rgba(31, 42, 36, .5); }
+.tag { padding-left: 64px; border-radius: 10px 24px 24px 10px; background: #D9BC8C; transform: rotate(-3deg); box-shadow: 0 18px 36px -18px rgba(31, 42, 36, .5); }
+.tag b { color: var(--ink); }
+.fridge { border-radius: 6px; background: var(--paper); }
+.fridge::before { right: 22px; top: 22px; width: 64px; height: 64px; border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M12 88 C 8 42 40 10 90 10 C 90 62 58 92 12 88 Z' fill='%236A994E' stroke='%231F2A24' stroke-width='4'/%3E%3Cpath d='M12 88 C 34 66 56 44 80 20' fill='none' stroke='%231F2A24' stroke-width='3'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(12deg); }
+.rev-card .big { color: var(--tomato); }
+.hello { background-color: var(--blue); background-image: radial-gradient(circle, transparent 10px, rgba(255, 255, 255, .08) 10.5px, rgba(255, 255, 255, .08) 11.6px, transparent 12.1px); background-size: 38px 38px; }
+.hl button { margin: 0 3px; padding: .14em .2em .18em; border-radius: .6em .1em .6em .1em; font: 700 clamp(30px, 8.6vw, 52px)/1 'Literata', serif; color: #fff; background: var(--c); text-shadow: none; box-shadow: inset 0 -.07em 0 var(--d); }
+.hl.long button { font-size: clamp(26px, 7.6vw, 50px); }
+@media (min-width: 900px) { .path::before { border-left: 0; border-top: 4px solid var(--tomato); } }
+@media (max-width: 520px) { .tag { padding-left: 50px; } }

@@ -18,6 +18,7 @@
     T: 'дерево', U: 'зонтик', V: 'скрипка', W: 'кит', X: 'лиса', Y: 'йо-йо', Z: 'зебра', apple: 'яблоко', ball: 'мяч', star: 'звезда'
   };
 
+  if (CFG.addText) Object.keys(CFG.addText).forEach(function (k) { TEXT[k] = CFG.addText[k][0]; RU[k] = CFG.addText[k][1] || ''; });
   var SAY = {};
   if (CFG.items) { TEXT = {}; RU = {}; Object.keys(CFG.items).forEach(function (k) { var v = CFG.items[k]; TEXT[k] = v[0]; RU[k] = v[1] || ''; SAY[k] = v[2] || v[0]; }); }
   var soundOn = true;
@@ -27,7 +28,7 @@
   paintSnd();
 
   // записанный голос лежит в voice/<буква>.mp3; если файл не загрузился, говорит браузер
-  var au = null, voiceOk = !!window.Audio && CFG.voice !== false, queue = [], cur = '';
+  var au = null, voiceOk = !!window.Audio && CFG.voice !== false, queue = [], cur = '', noVoice = CFG.noVoice || {};
   var enVoice = null, ruVoice = null;
   function pickVoices() {
     if (!('speechSynthesis' in window)) return;
@@ -52,12 +53,12 @@
   }
   function playNow(kind) {
     cur = kind;
-    if (!voiceOk) { speak(kind); return; }
+    if (!voiceOk || noVoice[kind]) { speak(kind); return; }
     try {
       if (!au) {
         au = new Audio();
         au.preload = 'auto';
-        au.addEventListener('error', function () { voiceOk = false; speak(cur); });
+        au.addEventListener('error', function () { noVoice[cur] = 1; speak(cur); });
         au.addEventListener('ended', function () { if (queue.length) playNow(queue.shift()); });
       }
       au.src = (CFG.voiceDir || 'voice/') + kind + '.mp3';
@@ -122,13 +123,14 @@
   var tip = hero.querySelector('.tip');
   var Engine = M.Engine, Bodies = M.Bodies, Composite = M.Composite, Body = M.Body, Constraint = M.Constraint, Sleeping = M.Sleeping, Events = M.Events;
 
-  var COLORS = [['#FF5A36', '#C93A1B'], ['#3366FF', '#1D44C2'], ['#FFC12E', '#D99400'], ['#1DB972', '#0F8A51'], ['#FF78AE', '#D24F86'], ['#8D63FF', '#6338D9']];
+  var COLORS = CFG.colors || [['#FF5A36', '#C93A1B'], ['#3366FF', '#1D44C2'], ['#FFC12E', '#D99400'], ['#1DB972', '#0F8A51'], ['#FF78AE', '#D24F86'], ['#8D63FF', '#6338D9']];
   var SVG = {
     apple: '<svg viewBox="0 0 100 100"><path d="M50 30 C 30 16, 8 30, 12 56 C 16 82, 36 96, 50 88 C 64 96, 84 82, 88 56 C 92 30, 70 16, 50 30 Z" fill="#FF5A36" stroke="#221D3D" stroke-width="4" stroke-linejoin="round"/><path d="M28 46 C 30 38, 36 34, 42 34" fill="none" stroke="#FFB199" stroke-width="5" stroke-linecap="round"/><path d="M50 30 C 50 22, 52 14, 56 8" fill="none" stroke="#221D3D" stroke-width="4" stroke-linecap="round"/><path d="M55 18 C 64 8, 78 10, 82 14 C 76 22, 64 24, 55 18 Z" fill="#1DB972" stroke="#221D3D" stroke-width="3.5" stroke-linejoin="round"/></svg>',
     ball: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#FFFBF3" stroke="#221D3D" stroke-width="4"/><path d="M50 6 C 30 26, 30 74, 50 94 C 34 90, 10 74, 8 46 C 18 26, 34 12, 50 6 Z" fill="#3366FF" stroke="#221D3D" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 6 C 70 26, 70 74, 50 94 C 66 90, 90 74, 92 46 C 82 26, 66 12, 50 6 Z" fill="#FFC12E" stroke="#221D3D" stroke-width="3.5" stroke-linejoin="round"/></svg>',
     star: '<svg viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L78 90 L50 72 L22 90 L31 58 L6 38 L38 36 Z" fill="#FFC12E" stroke="#221D3D" stroke-width="4" stroke-linejoin="round"/></svg>'
   };
 
+  if (CFG.svg) Object.keys(CFG.svg).forEach(function (k) { SVG[k] = CFG.svg[k]; });
   var engine = Engine.create({ enableSleeping: true });
   engine.gravity.y = 1.15;
   var world = engine.world;
@@ -142,7 +144,7 @@
     d.className = 'toy';
     var c = COLORS[i % COLORS.length];
     if (SVG[kind]) d.innerHTML = SVG[kind];
-    else { d.innerHTML = '<span>' + kind + '</span>'; d.style.setProperty('--c', c[0]); d.style.setProperty('--d', c[1]); }
+    else { d.innerHTML = '<span>' + (CFG.label && CFG.label[kind] || kind) + (CFG.sup && CFG.sup[kind] ? '<i>' + CFG.sup[kind] + '</i>' : '') + '</span>'; d.style.setProperty('--c', c[0]); d.style.setProperty('--d', c[1]); }
     box.appendChild(d);
     return d;
   }
