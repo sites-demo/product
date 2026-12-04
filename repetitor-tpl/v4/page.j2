@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F2EB">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if t.sample %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ t.base }}img/og.jpg">
+<meta property="og:url" content="{{ t.base }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2326332F%22/%3E%3Ctext x=%2250%22 y=%2271%22 font-size=%2266%22 font-family=%22Georgia,serif%22 text-anchor=%22middle%22 fill=%22%23EEEBE3%22%3E{{ t.initial }}%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../repetitor-tpl/v4/f/cg-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../repetitor-tpl/f/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+{{ css|safe }}
+</style>
+</head>
+<body>
+{% if t.sample %}<p class="demo">Образец сайта репетитора. Имя, фото, цифры и&nbsp;отзывы здесь для&nbsp;примера, на&nbsp;вашем сайте будут ваши.</p>{% endif %}
+
+<header class="top wrap">
+  <a class="brand" href="#"><b>{{ c.short }}</b><span>{{ c.role }}</span></a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#about">Обо мне</a><a href="#lessons">Занятия</a><a href="#reviews">Отзывы</a><a href="#price">Цены</a><a href="#faq">Вопросы</a>
+  </nav>
+  <a class="btn line sm" href="#zapis">Записаться</a>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero-head">
+    <p class="kicker">{{ c.kicker }}</p>
+    <h1>{{ c.h1 }}</h1>
+  </div>
+  <figure class="hero-ph">
+    <img src="img/hero.webp" alt="{{ c.h1 }}" width="1088" height="1360" fetchpriority="high">
+    {% if t.sample %}<figcaption>Здесь будет ваше фото</figcaption>{% endif %}
+  </figure>
+  <div class="hero-body">
+    <p class="lead">{{ c.lead }}</p>
+    <div class="acts">
+      <a class="btn" href="#zapis">Записаться на&nbsp;пробное занятие</a>
+      <a class="btn line" {{ t.tg_attr|safe }}>Написать в&nbsp;Telegram</a>
+    </div>
+    <p class="note">{{ c.hero_note }}</p>
+  </div>
+</section>
+
+<section class="wrap facts-w" aria-label="Коротко в цифрах">
+  <div class="facts">{% for v, k in c.facts %}<div><b>{{ v }}</b><span>{{ k }}</span></div>{% endfor %}</div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap about">
+    <figure class="about-ph"><img src="img/about.webp" alt="{{ c.call }} за работой" width="800" height="1000" loading="lazy"></figure>
+    <div class="about-txt">
+      <h2>Обо мне</h2>
+      {% for p in c.about %}<p class="big">{{ p }}</p>{% endfor %}
+      <h3 class="path-h">Образование и опыт</h3>
+      <ol class="path">
+        {% for y, h, p in c.path %}<li><span class="y">{{ y }}</span><div><b>{{ h }}</b><p>{{ p }}</p></div></li>{% endfor %}
+      </ol>
+      {% if t.sample %}<p class="sample-note">Здесь можно показать фото дипломов и&nbsp;сертификатов.</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="board-sec">
+  <div class="board-in">
+    <img class="board-ph" src="img/board.webp" alt="Ученик решает задачу у доски" width="1400" height="788" loading="lazy">
+    <blockquote class="wrap quote">
+      <p>«{{ c.quote }}»</p>
+      <footer><img src="img/face-s.webp" alt="" width="240" height="240" loading="lazy"><span>{{ c.call }}</span></footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="sec" id="help">
+  <div class="wrap">
+    <h2>С чем я помогаю</h2>
+    <div class="help">
+      {% for h, who, p in c.help %}<article><p class="who">{{ who }}</p><h3>{{ h }}</h3><p>{{ p }}</p></article>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="lessons">
+  <div class="wrap">
+    <h2>Как проходят занятия</h2>
+    <div class="lessons">
+      <figure class="lessons-ph"><img src="img/lesson.webp" alt="Онлайн-занятие" width="1170" height="780" loading="lazy"></figure>
+      <ul class="rows">
+        {% for h, p in c.lessons %}<li><b>{{ h }}</b><p>{{ p }}</p></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="trial">
+      <div><h3>Первое занятие бесплатно</h3><p>{{ c.trial }}</p></div>
+      <a class="btn" href="#zapis">Записаться на&nbsp;пробное</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="results">
+  <div class="wrap">
+    <h2>Результаты учеников</h2>
+    {% if t.sample %}<p class="sub">В образце для примера. На&nbsp;вашем сайте здесь будут результаты ваших учеников.</p>{% endif %}
+    <div class="results">
+      {% for big, unit, who, p in c.results %}<div><p class="num"><b>{{ big }}</b> {{ unit }}</p><p class="rw">{{ who }}</p><p class="rp">{{ p }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="reviews">
+  <div class="wrap">
+    <div class="rev-head">
+      <h2>Отзывы</h2>
+      <div class="rating">
+        <b>{{ c.rating }}</b>
+        <span class="stars" aria-hidden="true">{% for i in range(5) %}<svg viewBox="0 0 20 20"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>{% endfor %}</span>
+        <span class="r-line">{{ c.rating_line }}</span>
+      </div>
+    </div>
+    {% if t.sample %}<p class="sub">Отзывы в&nbsp;образце придуманы для&nbsp;примера. На&nbsp;вашем сайте будут настоящие отзывы с&nbsp;карт и&nbsp;Профи.ру.</p>{% endif %}
+    <div class="reviews">
+      {% for q, n, who in c.reviews %}<figure><blockquote>«{{ q }}»</blockquote><figcaption><b>{{ n }}</b>, {{ who }}</figcaption></figure>{% endfor %}
+    </div>
+    <a class="btn line" {{ t.map_attr|safe }}>Все отзывы на&nbsp;Яндекс Картах</a>
+  </div>
+</section>
+
+<section class="sec" id="price">
+  <div class="wrap price">
+    <div><h2>Стоимость</h2><p class="side">{{ c.price_side }}</p></div>
+    <div>
+      <ul class="prices">
+        {% for n, d, p in c.prices %}<li><span class="pn">{{ n }}<small>{{ d }}</small></span><span class="pp">{{ p }}</span></li>{% endfor %}
+      </ul>
+      <p class="sub">{{ c.price_note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="faq">
+  <div class="wrap faq">
+    <div><h2>Вопросы</h2><p class="side">Не&nbsp;нашли ответ? <a {{ t.tg_attr|safe }}>Напишите мне</a>, отвечу в&nbsp;течение часа.</p></div>
+    <div class="qs">
+      {% for q, a in c.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="zapis">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Запишитесь на&nbsp;бесплатное пробное занятие</h2>
+      <p>{{ c.contact_text }}</p>
+      <div class="acts">
+        <a class="btn light" {{ t.tg_attr|safe }}>Telegram</a>
+        <a class="btn line-l" {{ t.wa_attr|safe }}>WhatsApp</a>
+        {% if t.phone %}<a class="btn line-l" href="tel:{{ t.phone_href }}">{{ t.phone }}</a>{% endif %}
+      </div>
+      <p class="note">{{ c.contact_note }}</p>
+    </div>
+    <img class="face" src="img/face.webp" alt="{{ c.call }}" width="780" height="780" loading="lazy">
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in"><span>{{ c.h1 }}, {{ c.role }}</span><span>{% if t.sample %}Образец сайта{% else %}{{ t.year }}{% endif %}</span></div>
+</footer>
+
+{% if t.sample %}<div class="toast" role="status" aria-live="polite"></div>{% endif %}
+<script>
+(function () {
+  var sample = {{ 'true' if t.sample else 'false' }};
+  var text = {{ signup_json|safe }};
+  var toast = document.querySelector('.toast'), tm;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-msg]');
+    if (!a || !sample) return;
+    e.preventDefault();
+    var where = a.getAttribute('data-msg');
+    toast.innerHTML = '<b>Это образец.</b> На вашем сайте кнопка откроет ' + where + (a.hasAttribute('data-text') ? ' с готовым сообщением: «' + text + '»' : '.');
+    toast.classList.add('on');
+    clearTimeout(tm); tm = setTimeout(function () { toast.classList.remove('on'); }, 6000);
+  });
+  if (toast) toast.addEventListener('click', function () { toast.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
