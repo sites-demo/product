@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<script>document.documentElement.classList.add('js')</script>
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if t.sample %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:image" content="{{ t.base }}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{ t.base }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect x=%224%22 y=%224%22 width=%2292%22 height=%2292%22 rx=%2224%22 fill=%22%23FFC12E%22 stroke=%22%23221D3D%22 stroke-width=%228%22/%3E%3Ctext x=%2250%22 y=%2271%22 font-size=%2260%22 font-weight=%22700%22 font-family=%22Arial,sans-serif%22 text-anchor=%22middle%22 fill=%22%23221D3D%22%3E{{ t.initial }}%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="{{ t.f }}f/shantell-sans-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ t.f }}f/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+{{ css|safe }}
+</style>
+</head>
+<body>
+{% if t.sample %}<p class="demo">Образец сайта репетитора. Имя, фото и&nbsp;отзывы здесь для&nbsp;примера, на&nbsp;вашем сайте будут ваши.</p>{% endif %}
+<header class="wrap top">
+  <a class="brand" href="#"><b>{{ c.name }}</b><small>{{ c.role }}</small></a>
+  <a class="btn sm" href="#contact">Написать</a>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-txt">
+    <h1 data-solid>{{ c.h1 }} <span class="l2">{{ c.h1_2 }}</span></h1>
+    <p class="lead" data-solid>{{ c.lead }}</p>
+    <div class="cta"><a class="btn main" href="#contact" data-solid>Записаться на&nbsp;пробное</a><a class="btn" href="#about" data-solid>Обо мне</a></div>
+    <p class="meta" data-solid><span class="stars" aria-hidden="true">★★★★★</span> <b>{{ c.rating }}</b> {{ c.rating_where }}, {{ c.rating_count }}<br><b>Первое занятие бесплатно</b>, дальше от&nbsp;{{ c.price_from }}, {{ c.format }}</p>
+    <div class="game"><span class="score" hidden data-solid>Решено: <b>0</b> из <i>0</i></span><span class="tip">Нажми на&nbsp;цифру, она покажет пример<svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M4 3 C 6 16, 12 24, 22 29 M14 29 L23 30 L20 21" fill="none" stroke="#5B5674" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span></div>
+  </div>
+  <p class="hint">Нажми на&nbsp;цифру, она покажет пример
+    <svg width="60" height="46" viewBox="0 0 60 46" aria-hidden="true"><path d="M6 4 C 10 22, 24 34, 46 38 M38 30 L47 38 L37 44" fill="none" stroke="#5B5674" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </p>
+  <div class="floor"></div>
+  <div class="toys" aria-hidden="true"></div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap about-in">
+    <figure class="polaroid rv"><span class="mag" style="--c:#FF5A36;--d:#C93A1B" aria-hidden="true">5</span><div class="ph"><img src="img/hero.webp" alt="{{ c.full }}" width="1088" height="1360" loading="lazy" decoding="async"></div><figcaption>{% if t.sample %}Здесь будет ваше фото{% else %}Это я{% endif %}</figcaption></figure>
+    <div class="about-txt">
+      <h2>Обо мне</h2>
+      <svg class="scrib" viewBox="0 0 150 14" aria-hidden="true"><path d="M3 9 C 30 3, 60 13, 90 6 S 135 4, 147 8" fill="none" stroke="#FFC12E" stroke-width="6" stroke-linecap="round" /></svg>
+      {% for p in c.about %}<p>{{ p }}</p>{% endfor %}
+      <div class="nums">{% for v, k in c.nums %}<div class="rv"><b>{{ v }}</b><span>{{ k }}</span></div>{% endfor %}</div>
+      <div class="edu">
+        <p class="edu-t">Образование</p>
+        {% for h, p in c.edu %}<div class="diploma">
+          <div class="dip"><svg viewBox="0 0 120 86" aria-hidden="true"><rect x="1.5" y="1.5" width="117" height="83" rx="3" fill="#FFFBF3" stroke="#D9C79B" stroke-width="3"/><rect x="8" y="8" width="104" height="70" fill="none" stroke="#E8DAB4" stroke-width="1.5"/><path d="M34 24 H86" stroke="#221D3D" stroke-width="3.5" stroke-linecap="round"/><path d="M22 37 H98 M22 46 H98 M22 55 H70" stroke="#C4BED6" stroke-width="2.5" stroke-linecap="round"/><circle cx="92" cy="63" r="10" fill="{{ '#FF5A36' if loop.first else '#3366FF' }}" stroke="#221D3D" stroke-width="2"/></svg></div>
+          <div><b>{{ h }}</b><span>{{ p }}</span></div>
+        </div>{% endfor %}
+        {% if t.sample %}<p class="dip-note">Здесь будут фото ваших дипломов</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec method" id="method">
+  <div class="wrap method-in">
+    <div class="method-txt">
+      <h2>Как я объясняю</h2>
+      <p class="sub">{{ c.method_sub }}</p>
+      <ul class="qw" aria-label="Темы">
+        {% for tp in c.topics %}<li style="--c:{{ tp.c }};--d:{{ tp.d }}"><button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}"><b>{{ tp.name }}</b><span>{{ tp.grade }}</span></button></li>
+        {% endfor %}
+      </ul>
+      <div class="wb" style="--c:{{ c.topics[0].c }};--d:{{ c.topics[0].d }}">
+        <p class="wb-tip">Нажимайте «Следующий шаг», и&nbsp;решение допишется на&nbsp;доске</p>
+        <div aria-live="polite">
+          <p class="wb-q">{{ c.topics[0].q|safe }}</p>
+          <ol class="wb-steps">{% for m, n in c.topics[0].s %}<li{% if not loop.first %} class="off"{% endif %}><span class="m">{{ m|safe }}</span>{% if n %}<span class="n">{{ n }}</span>{% endif %}</li>{% endfor %}</ol>
+        </div>
+        <div class="wb-ctl"><button class="wb-btn wb-next" type="button">Следующий шаг</button><button class="wb-btn wb-again" type="button">Сначала</button></div>
+      </div>
+    </div>
+    <figure class="polaroid board rv"><span class="mag" style="--c:#3366FF;--d:#1D44C2" aria-hidden="true">+</span><div class="ph"><img src="img/board-p.webp" alt="Ученик решает задачу у доски" width="630" height="788" loading="lazy" decoding="async"></div><figcaption>У&nbsp;доски</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec how">
+  <div class="wrap">
+    <h2>Как проходят занятия</h2>
+    <div class="path">
+      {% for h, p in c.path %}<div class="stop">
+        {% if loop.first %}<svg class="pawn" width="40" height="56" viewBox="0 0 40 56" aria-hidden="true"><circle cx="20" cy="13" r="10" fill="#FF5A36" stroke="#221D3D" stroke-width="2.5" /><path d="M12 24 H28 L33 50 H7 Z" fill="#FF5A36" stroke="#221D3D" stroke-width="2.5" stroke-linejoin="round" /><rect x="3" y="48" width="34" height="7" rx="3" fill="#FF5A36" stroke="#221D3D" stroke-width="2.5" /></svg>{% endif %}
+        <div class="tile rv">{{ icons[loop.index0]|safe }}</div>
+        <div><h3>{{ h }}</h3><p>{{ p }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="sched">{{ c.sched|safe }}</p>
+  </div>
+</section>
+
+<section class="sec price" id="price">
+  <div class="wrap price-in">
+    <div class="tag rv">
+      <svg width="80" height="120" viewBox="0 0 80 120" aria-hidden="true"><path d="M78 60 C 50 58, 40 26, 20 20" fill="none" stroke="#221D3D" stroke-width="2.5" stroke-linecap="round" /><path d="M18 2 L23 13 L35 14 L26 22 L29 34 L18 27 L7 34 L10 22 L1 14 L13 13 Z" fill="#FFC12E" stroke="#221D3D" stroke-width="2.5" stroke-linejoin="round" /></svg>
+      <b>{{ c.price }}</b><span>{{ c.price_unit }}</span>{% if c.price_2 %}<span class="t2">{{ c.price_2 }}</span>{% endif %}
+    </div>
+    <div class="price-txt">
+      <h2>Стоимость</h2>
+      <p class="sub">{{ c.price_sub }}</p>
+      <div class="desks rv" aria-hidden="true">
+        {% for i in range(c.seats_total) %}{% if i < c.seats_total - c.seats_free %}<figure>{{ kids[i % 2]|safe }}</figure>{% else %}<figure>{{ free|safe }}</figure>{% endif %}{% endfor %}
+      </div>
+      <p class="seats">{{ c.seats }}</p>
+      <a class="btn main" href="#contact">Занять место</a>
+      <p class="legal">{{ c.price_legal }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <p class="sub rating"><span class="stars" aria-hidden="true">★★★★★</span> <b>{{ c.rating }}</b> {{ c.rating_where }}, {{ c.rating_count }}.{% if t.sample %} В&nbsp;образце отзывы для&nbsp;примера, на&nbsp;вашем сайте будут настоящие.{% elif t.map %} <a href="{{ t.map }}" target="_blank" rel="noopener">Открыть все отзывы</a>{% endif %}</p>
+    <div class="fridge rv">
+      <div class="notes">
+        {% for res, txt, n, who in c.reviews %}<div class="note rv" style="--c:{{ mags[loop.index0][1] }};--d:{{ mags[loop.index0][2] }}"><span class="mag" aria-hidden="true">{{ mags[loop.index0][0] }}</span>{% if res %}<span class="res">{{ res }}</span>{% endif %}<p class="txt">{{ txt }}</p><p class="who">{{ n }}<span>{{ who }}</span></p></div>
+        {% endfor %}
+      </div>
+      <p class="snaps-t">Фото с&nbsp;занятий</p>
+      <div class="snaps">
+        <figure><img src="img/about.webp" width="800" height="1000" alt="Подготовка к занятию" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/lesson.webp" width="1170" height="780" alt="Онлайн-занятие" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/board.webp" width="1400" height="788" alt="Ученик у доски" loading="lazy" decoding="async"></figure>
+        <figure><img src="img/face.webp" width="780" height="780" alt="{{ c.full }}" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <h2>Вопросы</h2>
+    <div class="qs">
+      {% for q, a in c.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="hello">
+      <div>
+        <h2>Записаться на&nbsp;пробное занятие</h2>
+        <p>{{ c.contact }}</p>
+        <p class="where">{{ c.where|safe }}</p>
+      </div>
+      <div class="msgs"><a class="btn tg" {{ t.tg_attr|safe }}>Telegram</a><a class="btn wa" {{ t.wa_attr|safe }}>WhatsApp</a><a class="btn vk" {{ t.vk_attr|safe }}>ВКонтакте</a></div>
+      <div class="hl" aria-hidden="true"><button type="button" tabindex="-1" style="--c:#FF5A36;--d:#C93A1B">2</button><button type="button" tabindex="-1" style="--c:#FFC12E;--d:#D99400">×</button><button type="button" tabindex="-1" style="--c:#1DB972;--d:#0F8A51">2</button><button type="button" tabindex="-1" style="--c:#FF78AE;--d:#D24F86">=</button><button type="button" tabindex="-1" style="--c:#FFFBF3;--d:#B9B2D6">4</button></div>
+    </div>
+  </div>
+</section>
+<footer class="foot">{{ c.name }}, {{ c.role }}<br>{% if t.sample %}Образец сайта{% else %}{{ t.year }}{% endif %}</footer>
+
+{% if t.sample %}<div class="toast" role="status" aria-live="polite"></div>{% endif %}
+<script type="application/json" id="topics">{{ topics_json|safe }}</script>
+<script src="{{ t.f }}matter.min.js"></script>
+<script>
+{{ toys|safe }}
+</script>
+<script>
+// доска: тема, задача и решение по шагам
+(function () {
+  var T = JSON.parse(document.getElementById('topics').textContent);
+  var wb = document.querySelector('.wb'); if (!wb) return;
+  var q = wb.querySelector('.wb-q'), ol = wb.querySelector('.wb-steps'), next = wb.querySelector('.wb-next'), again = wb.querySelector('.wb-again');
+  var chips = document.querySelectorAll('.qw button'), cur = 0, shown = 1;
+  function paint(i, anim) {
+    cur = i; shown = 0;
+    var t = T[i];
+    wb.style.setProperty('--c', t.c); wb.style.setProperty('--d', t.d);
+    chips.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    q.innerHTML = t.q;
+    if (anim) { q.classList.remove('new'); void q.offsetWidth; q.classList.add('new'); }
+    ol.innerHTML = t.s.map(function (s) { return '<li class="off"><span class="m">' + s[0] + '</span>' + (s[1] ? '<span class="n">' + s[1] + '</span>' : '') + '</li>'; }).join('');
+    next.textContent = 'Следующий шаг';
+    reveal();
+  }
+  function reveal() {
+    var li = ol.children;
+    li[shown].classList.remove('off'); li[shown].classList.add('new'); shown++;
+    if (shown === li.length) next.textContent = 'Другая тема';
+  }
+  next.addEventListener('click', function () {
+    if (shown < ol.children.length) reveal();
+    else paint((cur + 1) % T.length, true);
+  });
+  again.addEventListener('click', function () { paint(cur, true); });
+  chips.forEach(function (b, k) { b.addEventListener('click', function () { paint(k, true); }); });
+})();
+</script>
+{% if t.sample %}<script>
+// в образце кнопки связи показывают подсказку
+(function () {
+  var text = {{ signup_json|safe }};
+  var toast = document.querySelector('.toast'), tm;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-msg]'); if (!a) return;
+    e.preventDefault();
+    toast.innerHTML = '<b>Это образец.</b> На вашем сайте кнопка откроет ' + a.getAttribute('data-msg') + (a.hasAttribute('data-text') ? ' с готовым сообщением: «' + text + '»' : '.');
+    toast.classList.add('on');
+    clearTimeout(tm); tm = setTimeout(function () { toast.classList.remove('on'); }, 6000);
+  });
+  toast.addEventListener('click', function () { toast.classList.remove('on'); });
+})();
+</script>{% endif %}
+</body>
+</html>
